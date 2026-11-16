@@ -1,0 +1,62 @@
+DASHBOARD NEW FEATURES - Quick Reference
+==========================================
+
+✅ ADDED FEATURES:
+
+1. US JOBS ONLY FILTER
+   - Checkbox: "US Jobs Only"
+   - Filters out international jobs (UK, Hungary, Australia, Italy, etc.)
+   - Keeps: US states, Remote, USA jobs
+   - Smart detection: State abbreviations (CA, NY, OH, etc.)
+
+2. MARK AS REVIEWED
+   - Button on each job card: "✓ Reviewed"
+   - Click to hide job from list
+   - Stored in browser (localStorage - persists across sessions)
+   - Auto-hides when "Hide Reviewed" is checked (default: ON)
+
+3. HIDE REVIEWED TOGGLE
+   - Checkbox: "Hide Reviewed" (checked by default)
+   - Uncheck to see all jobs including reviewed ones
+   - Shows count: "Jobs Reviewed: X" in stats
+
+4. FILTER BY ROLE/TITLE
+   - Auto-generates checkboxes from job titles
+   - Shows roles like:
+     * Software Engineer
+     * Backend Engineer
+     * Full Stack Engineer
+     * AI Engineer
+     * Python Developer
+     * etc.
+   - Check one or more roles to filter
+   - Uncheck all to see everything
+
+5. CLEAR REVIEWED
+   - Red button: "🗑️ Clear Reviewed"
+   - Resets all reviewed jobs
+   - Confirmation dialog before clearing
+
+==========================================
+HOW TO USE:
+
+1. Start system: python main_selenium.py
+2. Open: http://localhost:5001
+3. Wait for jobs to populate (real-time)
+4. Use filters:
+   - Check "US Jobs Only" ✓
+   - Select specific roles ✓
+   - Mark jobs you've checked ✓
+5. Reviewed jobs auto-hide!
+
+==========================================
+WORKFLOW:
+
+1. Jobs appear → Filter for US only
+2. Select role (e.g., "Backend Engineer")
+3. Review job → Click "✓ Reviewed"
+4. Job disappears from list
+5. Move to next job
+6. Repeat!
+
+Your job search is now 10x more organized! 🎉

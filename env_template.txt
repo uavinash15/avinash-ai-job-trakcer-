@@ -1,0 +1,15 @@
+# Job Alert Automation System - Environment Variables
+# Copy this file to .env and fill in your values
+
+# Discord Webhook (Optional)
+# Get from Discord: Server Settings > Integrations > Webhooks
+DISCORD_WEBHOOK_URL=
+
+# Slack Webhook (Optional)
+# Get from Slack: https://api.slack.com/messaging/webhooks
+SLACK_WEBHOOK_URL=
+
+# Telegram Bot (Optional)
+# Create bot: https://t.me/BotFather
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
