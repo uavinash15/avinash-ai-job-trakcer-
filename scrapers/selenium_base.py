@@ -56,21 +56,35 @@ class SeleniumBaseScraper:
         # chrome_options.add_experimental_option('prefs', {'profile.managed_default_content_settings.images': 2})
         
         try:
-            driver_path = ChromeDriverManager().install()
-            
-            # Fix for issue where it returns THIRD_PARTY_NOTICES
-            import os
-            if "THIRD_PARTY_NOTICES" in driver_path or not os.access(driver_path, os.X_OK):
-                base_dir = os.path.dirname(driver_path)
-                potential_driver = os.path.join(base_dir, "chromedriver")
-                if os.path.exists(potential_driver) and os.access(potential_driver, os.X_OK):
-                    driver_path = potential_driver
-                # Also try adding .exe for Windows if needed (though user is on Mac)
-                elif os.path.exists(potential_driver + ".exe"):
-                    driver_path = potential_driver + ".exe"
-            
-            service = Service(driver_path)
-            self.driver = webdriver.Chrome(service=service, options=chrome_options)
+            driver_path = None
+            try:
+                raw_path = ChromeDriverManager().install()
+                import os, stat
+                base_dir = os.path.dirname(raw_path)
+                
+                # Search for the real chromedriver binary
+                candidates = [
+                    os.path.join(base_dir, "chromedriver"),
+                    os.path.join(base_dir, "chromedriver.exe"),
+                    raw_path
+                ]
+                for cand in candidates:
+                    if os.path.isfile(cand) and not cand.endswith("THIRD_PARTY_NOTICES.chromedriver"):
+                        try:
+                            # Ensure executable permission on Linux/Mac
+                            os.chmod(cand, os.stat(cand).st_mode | stat.S_IEXEC | stat.S_IXGRP | stat.S_IXOTH)
+                        except Exception:
+                            pass
+                        driver_path = cand
+                        break
+            except Exception as e:
+                print(f"[SeleniumBase] ChromeDriverManager info: {e}")
+
+            if driver_path:
+                service = Service(driver_path)
+                self.driver = webdriver.Chrome(service=service, options=chrome_options)
+            else:
+                self.driver = webdriver.Chrome(options=chrome_options)
             
             # Execute CDP commands to hide automation
             self.driver.execute_cdp_cmd('Network.setUserAgentOverride', {
