@@ -5,7 +5,6 @@ selenium==4.16.0
 schedule==1.2.0
 python-dotenv==1.0.0
 feedparser==6.0.10
-# sqlite3 is built into Python - no need to install
 webdriver-manager==4.0.1
 APScheduler==3.10.4
 Flask-SocketIO==5.3.5
@@ -13,3 +12,5 @@ python-engineio==4.8.0
 python-socketio==5.10.0
 lxml==4.9.3
 pandas==2.1.4
+openpyxl==3.1.2
+gunicorn==21.2.0
