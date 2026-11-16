@@ -112,15 +112,18 @@ def notify_new_jobs(jobs):
 def run_dashboard():
     """Run the dashboard server"""
     try:
+        import os
+        port = int(os.environ.get('PORT', config.DASHBOARD_PORT))
+        host = os.environ.get('HOST', '0.0.0.0')
         print(f"\n{'='*60}")
-        print(f"Starting Job Alert Dashboard")
-        print(f"URL: http://{config.DASHBOARD_HOST}:{config.DASHBOARD_PORT}")
+        print(f"Starting Job Alert Dashboard on port {port}")
+        print(f"URL: http://{host}:{port}")
         print(f"{'='*60}\n")
         
         socketio.run(
             app,
-            host=config.DASHBOARD_HOST,
-            port=config.DASHBOARD_PORT,
+            host=host,
+            port=port,
             debug=False,  # Must be False when running in background thread
             use_reloader=False,  # Reloader doesn't work in threads
             allow_unsafe_werkzeug=True,
