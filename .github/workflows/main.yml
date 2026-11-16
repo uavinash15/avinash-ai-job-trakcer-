@@ -2,10 +2,8 @@ name: Automated Job Scraper
 
 on:
   schedule:
-    # Runs automatically every 6 hours in the cloud
-    - cron: '0 */2 * * *'
-  # Allows you to click "Run workflow" anytime
-  workflow_dispatch:
+    - cron: '0 */2 * * *'  # Runs automatically every 2 hours
+  workflow_dispatch:      # Allows you to click "Run workflow" anytime
 
 jobs:
   scrape-jobs:
@@ -21,15 +19,6 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
-      - name: Install Google Chrome
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y wget curl unzip libxi6 libgconf-2-4 libnss3
-          wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
-          sudo sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list'
-          sudo apt-get update
-          sudo apt-get install -y google-chrome-stable
-
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
@@ -37,3 +26,4 @@ jobs:
 
       - name: Run Job Scraper (Part-Time, Tech & IT First)
         run: python find_part_time_jobs.py
+        
