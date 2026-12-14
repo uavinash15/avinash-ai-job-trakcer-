@@ -464,7 +464,7 @@ EXCLUDED_TITLE_KEYWORDS = [
 
 # --- Recruiter Email Settings ---
 MY_NAME = "USURUPATI AVINASH"
-MY_PHONE = "+91 8309948393"
+MY_PHONE = os.getenv("MY_PHONE", "")
 MY_EMAIL = "uavinash1530@gmail.com"
 MY_LINKEDIN = "www.linkedin.com/in/uavinash15"
 MY_PORTFOLIO = "https://uavinash15.vercel.app/"

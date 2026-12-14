@@ -33,6 +33,7 @@ env_backup.txt
 
 # Database
 *.db
+!jobs.db
 *.sqlite
 *.sqlite3
 

@@ -2,12 +2,15 @@ name: Automated Job Scraper
 
 on:
   schedule:
-    - cron: '0 */2 * * *'  # Runs automatically every 2 hours
+    - cron: '0 9,21 * * *'  # Runs twice a day (09:00 and 21:00 UTC)
   workflow_dispatch:      # Allows you to click "Run workflow" anytime
 
 jobs:
   scrape-jobs:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout Code
@@ -26,4 +29,16 @@ jobs:
 
       - name: Run Job Scraper (Part-Time, Tech & IT First)
         run: python find_part_time_jobs.py
+
+      - name: Commit and Push Updated Jobs Database
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add jobs.db
+          if ! git diff --staged --quiet; then
+            git commit -m "Update jobs.db from scheduled scrape"
+            git push
+          else
+            echo "No changes to jobs.db"
+          fi
         
